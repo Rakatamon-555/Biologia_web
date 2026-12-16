@@ -1,0 +1,682 @@
+/* =========================================================
+   YAGUI · Mascota exploradora, burbujas y diálogo
+   ========================================================= */
+
+.yagui {
+  position: fixed;
+  right: 20px;
+  bottom: 18px;
+  z-index: 220;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.yagui > * {
+  pointer-events: auto;
+}
+
+/* Con el menú móvil abierto, el bocadillo no debe tapar la navegación */
+body.menu-open .yagui-bubble {
+  display: none;
+}
+
+/* ----- Bocadillo de YAGUI ----- */
+
+.yagui-bubble {
+  position: relative;
+  width: min(310px, calc(100vw - 32px));
+  padding: 14px 15px 12px;
+  border: 1px solid rgba(201, 154, 69, 0.5);
+  border-radius: 20px 20px 5px 20px;
+  background: var(--cream);
+  color: var(--jungle);
+  box-shadow: 0 22px 50px rgba(7, 25, 15, 0.3);
+  animation: bubbleIn 0.34s var(--ease);
+}
+
+.yagui-bubble::after {
+  content: "";
+  position: absolute;
+  right: 34px;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  border-right: 1px solid rgba(201, 154, 69, 0.5);
+  border-bottom: 1px solid rgba(201, 154, 69, 0.5);
+  background: var(--cream);
+  transform: rotate(45deg);
+}
+
+.yagui-bubble p {
+  position: relative;
+  z-index: 1;
+  color: var(--jungle);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.yagui-bubble__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.yagui-bubble .btn--sm {
+  min-height: 34px;
+  padding: 8px 15px;
+  font-size: 0.66rem;
+}
+
+.yagui-bubble__close {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--earth);
+  transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.yagui-bubble__close:hover {
+  background: var(--beige);
+  transform: rotate(90deg);
+}
+
+.yagui-bubble__close .icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ----- Botón flotante con mascota ----- */
+
+.yagui-fab {
+  position: relative;
+  display: grid;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  place-items: center;
+  border: 2px solid rgba(201, 154, 69, 0.82);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff9ec, #f0e3c8 64%, #e2cfa8);
+  box-shadow: 0 18px 36px rgba(8, 27, 18, 0.3), inset 0 -8px 14px rgba(121, 84, 56, 0.14);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.yagui-fab:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 24px 44px rgba(8, 27, 18, 0.36), inset 0 -8px 14px rgba(121, 84, 56, 0.14);
+}
+
+.yagui-fab:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.yagui-fab__halo {
+  position: absolute;
+  inset: -7px;
+  border: 1px dashed rgba(201, 154, 69, 0.65);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: haloSpin 28s linear infinite;
+}
+
+.yagui-fab__art {
+  position: relative;
+  z-index: 1;
+  width: 80px;
+  height: 90px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(13, 40, 28, 0.18));
+  transform-origin: center bottom;
+}
+
+.yagui-fab__tag {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  z-index: 2;
+  padding: 4px 10px;
+  border: 1px solid rgba(201, 154, 69, 0.6);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 0.47rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.yagui-fab.is-greeting .yagui-fab__art {
+  animation: yaguiGreet 1.15s var(--ease) infinite;
+}
+
+.yagui-fab--emocionado .yagui-fab__art {
+  animation: yaguiHop 1.15s ease-in-out infinite;
+}
+
+/* ----- Animación de la ilustración ----- */
+
+.yagui-mascot {
+  display: block;
+  overflow: visible;
+}
+
+.yagui-mascot__tail {
+  transform-box: view-box;
+  transform-origin: 218px 302px;
+  animation: yaguiTail 3.6s ease-in-out infinite;
+}
+
+.yagui-mascot__arm-wave {
+  transform-box: view-box;
+  transform-origin: 212px 214px;
+  animation: yaguiWave 1.9s ease-in-out infinite;
+}
+
+.yagui-mascot--emocionado .yagui-mascot__arm-wave {
+  animation-duration: 0.8s;
+}
+
+.yagui-mascot--sorprendido .yagui-mascot__arm-wave {
+  animation-duration: 2.8s;
+}
+
+.yagui-mascot__arm-think {
+  transform-box: view-box;
+  transform-origin: 214px 226px;
+  animation: yaguiThink 3.2s ease-in-out infinite;
+}
+
+.yagui-mascot__sparkles {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: yaguiTwinkle 1.4s ease-in-out infinite;
+}
+
+/* ----- Cuadro de diálogo ----- */
+
+.yagui-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 320;
+  display: grid;
+  padding: 20px;
+  place-items: center;
+}
+
+.yagui-dialog__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 25, 15, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: yaguiFade 0.3s ease;
+}
+
+.yagui-dialog__panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(230px, 0.82fr) minmax(0, 1.18fr);
+  width: min(840px, 100%);
+  max-height: 92svh;
+  overflow: hidden;
+  border: 1px solid rgba(201, 154, 69, 0.38);
+  border-radius: 28px;
+  background: var(--cream);
+  color: var(--jungle);
+  box-shadow: 0 40px 110px rgba(0, 0, 0, 0.44);
+  animation: yaguiDialogIn 0.4s var(--ease);
+}
+
+.yagui-dialog__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 20px 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 36%, #2f6a45 0%, #183d2b 56%, #0d281c 100%);
+}
+
+.yagui-dialog__stage::before,
+.yagui-dialog__stage::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(201, 154, 69, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.yagui-dialog__stage::before {
+  width: 420px;
+  height: 420px;
+  box-shadow: 0 0 0 46px rgba(201, 154, 69, 0.04), 0 0 0 92px rgba(201, 154, 69, 0.025);
+}
+
+.yagui-dialog__stage::after {
+  right: -70px;
+  bottom: -80px;
+  width: 220px;
+  height: 220px;
+  border-color: rgba(247, 243, 233, 0.08);
+}
+
+.yagui-dialog__glow {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201, 154, 69, 0.42), transparent 66%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.yagui-dialog__mascot {
+  position: relative;
+  z-index: 1;
+  width: min(252px, 92%);
+  height: auto;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.34));
+  animation: yaguiBob 3.4s ease-in-out infinite;
+}
+
+.yagui-dialog__mascot.yagui-mascot--emocionado {
+  animation: yaguiJump 0.9s ease-in-out infinite;
+}
+
+.yagui-dialog__mascot.yagui-mascot--pensativo {
+  animation: yaguiBob 4.4s ease-in-out infinite;
+}
+
+.yagui-dialog__mood {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 1px solid rgba(247, 243, 233, 0.22);
+  border-radius: 999px;
+  background: rgba(13, 40, 28, 0.58);
+  color: rgba(247, 243, 233, 0.86);
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.11em;
+  line-height: 1;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.yagui-dialog__mood i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: pulseDot 2.4s infinite;
+}
+
+.yagui-dialog__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 3.4vw, 38px);
+  overflow-y: auto;
+  max-height: 92svh;
+}
+
+.yagui-dialog__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--jungle);
+  transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.yagui-dialog__close:hover {
+  background: var(--beige);
+  transform: rotate(90deg);
+}
+
+.yagui-dialog__close .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.yagui-dialog__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: var(--earth);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.yagui-dialog__kicker .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--gold);
+}
+
+.yagui-dialog__content h2 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.yagui-dialog__role {
+  margin-top: 5px;
+  color: rgba(121, 84, 56, 0.8);
+  font-size: 0.66rem;
+  line-height: 1.5;
+}
+
+.yagui-dialog__bubble {
+  position: relative;
+  margin-top: 20px;
+  padding: 18px 20px 19px;
+  border: 1px solid rgba(201, 154, 69, 0.38);
+  border-radius: 18px 18px 18px 5px;
+  background: #fffdf8;
+  box-shadow: 0 12px 28px rgba(24, 61, 43, 0.08);
+}
+
+.yagui-dialog__quote {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold);
+}
+
+.yagui-dialog__quote .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.yagui-dialog__bubble p {
+  color: var(--jungle);
+  font-family: var(--serif);
+  font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.42;
+  animation: tipIn 0.38s var(--ease);
+}
+
+.yagui-dialog__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: var(--earth);
+  font-family: var(--mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.yagui-dialog__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.yagui-dialog__dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(24, 61, 43, 0.16);
+  transition: width 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+
+.yagui-dialog__dots i.is-active {
+  width: 14px;
+  background: var(--gold);
+}
+
+.yagui-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.yagui-dialog__actions .btn--sm {
+  justify-content: flex-start;
+  min-height: 38px;
+  padding: 9px 13px;
+  font-size: 0.64rem;
+}
+
+.yagui-dialog__actions .btn--outline {
+  border-color: rgba(24, 61, 43, 0.2);
+}
+
+.yagui-dialog__link {
+  align-self: flex-start;
+  margin-top: 16px;
+  color: var(--earth);
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.25s var(--ease);
+}
+
+.yagui-dialog__link:hover {
+  color: var(--gold);
+}
+
+/* ----- Keyframes ----- */
+
+@keyframes haloSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes yaguiTail {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes yaguiWave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@keyframes yaguiThink {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3deg); }
+}
+
+@keyframes yaguiTwinkle {
+  0%, 100% { transform: scale(0.85); opacity: 0.65; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes yaguiGreet {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-7px) rotate(-4deg); }
+  50% { transform: translateY(0) rotate(3deg); }
+  75% { transform: translateY(-4px) rotate(-2deg); }
+}
+
+@keyframes yaguiHop {
+  0%, 100% { transform: translateY(0); }
+  42% { transform: translateY(-6px); }
+  58% { transform: translateY(0); }
+}
+
+@keyframes yaguiDialogIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes yaguiFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes yaguiBob {
+  0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+  50% { transform: translateY(-7px) rotate(0.8deg); }
+}
+
+@keyframes yaguiJump {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  38% { transform: translateY(-16px) scale(0.985, 1.015); }
+  62% { transform: translateY(0) scale(1.02, 0.97); }
+}
+
+@keyframes tipIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----- Adaptación a móviles ----- */
+
+@media (max-width: 720px) {
+  .yagui {
+    right: 12px;
+    bottom: 12px;
+    gap: 8px;
+  }
+
+  .yagui-fab {
+    width: 78px;
+    height: 78px;
+  }
+
+  .yagui-fab__art {
+    width: 64px;
+    height: 72px;
+  }
+
+  .yagui-fab__tag {
+    bottom: -7px;
+    font-size: 0.42rem;
+    padding: 3px 8px;
+  }
+
+  .yagui-bubble {
+    padding: 12px 13px 11px;
+    border-radius: 17px 17px 5px 17px;
+  }
+
+  .yagui-bubble p {
+    font-size: 0.72rem;
+  }
+
+  .yagui-dialog {
+    padding: 10px;
+  }
+
+  .yagui-dialog__panel {
+    display: flex;
+    flex-direction: column;
+    max-height: 94svh;
+    overflow-y: auto;
+  }
+
+  .yagui-dialog__stage {
+    flex: 0 0 auto;
+    padding: 16px 16px 12px;
+  }
+
+  .yagui-dialog__mascot {
+    width: 148px;
+  }
+
+  .yagui-dialog__glow {
+    width: 190px;
+    height: 190px;
+    top: 6%;
+  }
+
+  .yagui-dialog__content {
+    padding: 18px 20px 22px;
+    overflow: visible;
+    max-height: none;
+  }
+
+  .yagui-dialog__close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    background: rgba(247, 243, 233, 0.92);
+  }
+
+  .yagui-dialog__bubble {
+    margin-top: 16px;
+    padding: 15px 16px 16px;
+  }
+
+  .yagui-dialog__actions .btn--sm {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-height: 620px) and (min-width: 721px) {
+  .yagui-dialog__panel {
+    overflow-y: auto;
+  }
+
+  .yagui-dialog__mascot {
+    width: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yagui-fab__halo,
+  .yagui-fab__art,
+  .yagui-mascot__tail,
+  .yagui-mascot__arm-wave,
+  .yagui-mascot__arm-think,
+  .yagui-mascot__sparkles,
+  .yagui-dialog__mascot,
+  .yagui-dialog__bubble p,
+  .yagui-bubble {
+    animation: none !important;
+  }
+}
