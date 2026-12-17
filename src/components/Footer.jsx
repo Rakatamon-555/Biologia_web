@@ -4,8 +4,8 @@ import Icon from './Icon.jsx';
 const FOOTER_LINKS = [
   { href: '#inicio', label: 'Inicio' },
   { href: '#jaguar', label: 'Conoce al jaguar' },
-  { href: '#explora', label: 'Expedición virtual' },
   { href: '#monitoreo', label: 'Centro de monitoreo' },
+  { href: '#explora', label: 'Expedición virtual' },
   { href: '#juegos', label: 'Juegos' },
   { href: '#conservacion', label: 'Conservación' },
 ];

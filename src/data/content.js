@@ -1,8 +1,8 @@
 export const NAV_ITEMS = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'jaguar', label: 'Conoce al jaguar' },
-  { id: 'explora', label: 'Expedición virtual' },
   { id: 'monitoreo', label: 'Centro de monitoreo' },
+  { id: 'explora', label: 'Expedición virtual' },
   { id: 'juegos', label: 'Juegos' },
   { id: 'conservacion', label: 'Conservación' },
 ];
@@ -10,8 +10,8 @@ export const NAV_ITEMS = [
 export const MOBILE_ITEMS = [
   { id: 'inicio', label: 'Inicio', hint: 'Portada' },
   { id: 'jaguar', label: 'Conoce al jaguar', hint: 'Especie, cuerpo y hábitat' },
+  { id: 'monitoreo', label: 'Centro de monitoreo', hint: 'Mapa, actividad y peligros del jaguar' },
   { id: 'explora', label: 'Expedición virtual', hint: 'Recorrido virtual por Ecuador' },
-  { id: 'monitoreo', label: 'Centro de monitoreo', hint: 'Mapa, movimientos, actividad y peligros' },
   { id: 'juegos', label: 'Juegos', hint: 'Trivia, rompecabezas, memoria y misión' },
   { id: 'conservacion', label: 'Conservación', hint: 'Compromisos y cómo reportar' },
 ];

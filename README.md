@@ -17,8 +17,8 @@ npm run preview  # sirve dist/ en http://127.0.0.1:4173
 
 1. **Inicio** — portada con la especie focal y acceso directo a «Conoce al jaguar» y «Juegos».
 2. **Conoce al jaguar** — especie, cuerpo, alimentación, comportamiento, hábitat y rol ecológico.
-3. **Expedición virtual** — recorrido guiado por YAGUI con tres paradas por los hábitats del jaguar en Ecuador (Amazonía, Chocó y bosques de montaña). Incluye mapa de regiones amplias, fotografías, clima, vegetación, fauna interactiva, pistas con curiosidades y una felicitación con resumen al descubrir todas las pistas de las tres paradas. El progreso se guarda en el navegador.
-4. **Centro de monitoreo** — panel con 6 módulos: Ubicación (privacidad por diseño), Mapa (capas de presencia, recorridos, conservación, amenazas y cambios), Hábitat (indicadores y series), Peligros (riesgo alto/moderado/bajo, alertas y protocolos), Actividad (ritmo de 24 horas) y Sonidos (paisaje sonoro demostrativo).
+3. **Centro de monitoreo** — complementa la información del jaguar con un panel de 6 módulos: Ubicación (privacidad por diseño), Mapa (capas de presencia, recorridos, conservación, amenazas y cambios), Hábitat (indicadores y series), Peligros (riesgo alto/moderado/bajo, alertas y protocolos), Actividad (ritmo de 24 horas) y Sonidos (paisaje sonoro demostrativo).
+4. **Expedición virtual** — recorrido guiado por YAGUI con tres paradas por los hábitats del jaguar en Ecuador (Amazonía, Chocó y bosques de montaña). Incluye mapa de regiones amplias, fotografías, clima, vegetación, fauna interactiva, pistas con curiosidades y una felicitación con resumen al descubrir todas las pistas de las tres paradas. El progreso se guarda en el navegador.
 5. **Juegos** — Trivia del Jaguar, Rompecabezas Salvaje (3×3, 4×4 y 5×5), Memoria de la Selva (8 parejas) y Misión: Salvar la Selva (6 decisiones y 3 finales). Cada juego otorga puntos e insignias.
 6. **Conservación** — cinco compromisos personales, notas de convivencia y guía para reportar amenazas.
 

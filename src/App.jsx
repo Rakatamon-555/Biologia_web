@@ -278,8 +278,8 @@ export default function App() {
       <main id="contenido">
         <Hero />
         <JaguarSection />
-        <ExploreSection />
         <MonitoringSection />
+        <ExploreSection />
         <GamesSection />
         <ConservationSection />
       </main>

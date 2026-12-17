@@ -143,7 +143,7 @@ export default function ExploreSection() {
       <div className="container">
         <header className="section-head section-head--light reveal">
           <div className="section-head__title">
-            <p className="kicker kicker--gold"><span>02</span> {EXPLORE_INTRO.kicker}</p>
+            <p className="kicker kicker--gold"><span>03</span> {EXPLORE_INTRO.kicker}</p>
             <h2 id="explora-title" className="display">Expedición <em>virtual</em></h2>
           </div>
           <div className="section-head__aside">

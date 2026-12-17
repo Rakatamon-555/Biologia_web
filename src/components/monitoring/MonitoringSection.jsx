@@ -48,7 +48,7 @@ export default function MonitoringSection() {
       <div className="container">
         <header className="section-head section-head--light reveal">
           <div className="section-head__title">
-            <p className="kicker kicker--gold"><span>03</span> Centro de monitoreo</p>
+            <p className="kicker kicker--gold"><span>02</span> Centro de monitoreo</p>
             <h2 id="monitoreo-title" className="display">Centro de <em>monitoreo</em></h2>
           </div>
           <div className="section-head__aside">
