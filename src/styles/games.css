@@ -28,6 +28,10 @@
   z-index: 2;
 }
 
+.games-section .display em {
+  color: var(--gold-display);
+}
+
 /* ----- Decoración natural ----- */
 
 .games-decor {
@@ -138,7 +142,7 @@
 .games-summary__points strong small {
   color: rgba(247, 243, 233, 0.68);
   font-family: var(--sans);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0;
 }
@@ -163,7 +167,7 @@
 
 .games-summary__rank > span:last-child {
   color: rgba(247, 243, 233, 0.68);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -174,7 +178,7 @@
 }
 
 .games-summary__badges strong {
-  color: var(--gold);
+  color: var(--gold-bright);
   font-family: var(--serif);
   font-size: 1.6rem;
   font-weight: 500;
@@ -183,9 +187,9 @@
 }
 
 .games-summary__badges strong small {
-  color: rgba(247, 243, 233, 0.68);
+  color: rgba(247, 243, 233, 0.85);
   font-family: var(--sans);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -282,7 +286,7 @@
   inset: 0;
   overflow: hidden;
   border-radius: 20px;
-  background: linear-gradient(135deg, var(--beige), var(--forest));
+  background: linear-gradient(135deg, var(--beige), var(--forest) 58%, #1f4229);
 }
 
 .game-card__photo {
@@ -339,7 +343,7 @@
   background: rgba(13, 40, 28, 0.52);
   color: var(--cream);
   font-family: var(--mono);
-  font-size: 0.54rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -364,7 +368,7 @@
   background: rgba(247, 243, 233, 0.93);
   color: var(--jungle);
   font-family: var(--mono);
-  font-size: 0.52rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   line-height: 1.2;
@@ -384,7 +388,7 @@
   position: absolute;
   right: 18px;
   bottom: -6px;
-  color: rgba(247, 243, 233, 0.64);
+  color: var(--cream);
   font-family: var(--serif);
   font-size: 3.6rem;
   font-weight: 500;
@@ -436,7 +440,7 @@
   margin-bottom: 8px;
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1.4;
@@ -485,7 +489,7 @@
   border-radius: 999px;
   background: var(--card-accent-soft);
   color: var(--earth);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -517,7 +521,7 @@
 .game-card__note {
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.54rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   line-height: 1.4;
@@ -525,8 +529,8 @@
 }
 
 .game-card__foot small {
-  color: rgba(121, 84, 56, 0.78);
-  font-size: 0.66rem;
+  color: var(--earth);
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -599,8 +603,7 @@
   margin-top: 24px;
   padding: 18px 22px;
   overflow: hidden;
-  border: 1px solid rgba(201, 154, 69, 0.32);
-  border-left: 4px solid var(--gold);
+  border: 1px solid rgba(201, 154, 69, 0.5);
   border-radius: 20px;
   background: linear-gradient(120deg, rgba(255, 253, 248, 0.94), rgba(232, 220, 195, 0.62));
   box-shadow: 0 12px 30px rgba(24, 61, 43, 0.07);
@@ -637,7 +640,7 @@
 
 .games-tip .btn--text {
   color: var(--forest);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .games-stage {
@@ -695,7 +698,7 @@
   border: 1px solid rgba(247, 243, 233, 0.22);
   border-radius: 999px;
   color: var(--cream);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
@@ -742,7 +745,7 @@
   margin-bottom: 1px;
   color: rgba(247, 243, 233, 0.5);
   font-family: var(--mono);
-  font-size: 0.46rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -778,7 +781,7 @@
 .game-hud__item small {
   color: rgba(247, 243, 233, 0.46);
   font-family: var(--mono);
-  font-size: 0.42rem;
+  font-size: 0.75rem;
   letter-spacing: 0.07em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -796,7 +799,7 @@
 .game-hud__item strong span {
   color: rgba(247, 243, 233, 0.55);
   font-family: var(--sans);
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -847,7 +850,7 @@
   align-items: flex-start;
   gap: 8px;
   color: rgba(121, 84, 56, 0.92);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.55;
 }
 
@@ -881,7 +884,7 @@
   align-items: center;
   gap: 6px;
   color: rgba(121, 84, 56, 0.74);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -922,7 +925,7 @@
   margin-bottom: 5px;
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.48rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   line-height: 1.4;
@@ -1046,7 +1049,7 @@
 .game-result__ring small {
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.42rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -1067,7 +1070,7 @@
 .game-result__detail span {
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.45rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -1092,7 +1095,7 @@
   border-radius: 999px;
   background: rgba(201, 154, 69, 0.14);
   color: var(--earth);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -1127,7 +1130,7 @@
   border-radius: 999px;
   background: var(--ink);
   color: var(--gold);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -1148,7 +1151,7 @@
 
 .game-result__actions .btn--text {
   color: var(--forest);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 /* ----- Trivia ----- */
@@ -1192,7 +1195,7 @@
   background: var(--ink);
   color: var(--cream);
   font-family: var(--mono);
-  font-size: 0.49rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   line-height: 1.3;
   text-transform: uppercase;
@@ -1211,7 +1214,7 @@
   border-radius: 999px;
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.48rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   line-height: 1.3;
   text-transform: uppercase;
@@ -1244,7 +1247,7 @@
   border-radius: 14px;
   background: #fffdf8;
   color: var(--jungle);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.42;
   text-align: left;
@@ -1272,7 +1275,7 @@
   background: rgba(232, 220, 195, 0.7);
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -1323,16 +1326,14 @@
 .trivia-feedback {
   margin-top: 13px;
   padding: 14px 16px;
-  border: 1px solid rgba(78, 154, 110, 0.3);
-  border-left: 3px solid #4e9a6e;
-  border-radius: 0 14px 14px 0;
+  border: 1px solid rgba(78, 154, 110, 0.42);
+  border-radius: 14px;
   background: rgba(78, 154, 110, 0.1);
   animation: exploreFade 0.3s var(--ease);
 }
 
 .trivia-feedback.is-wrong {
-  border-color: rgba(192, 86, 58, 0.26);
-  border-left-color: #c0563a;
+  border-color: rgba(192, 86, 58, 0.38);
   background: rgba(192, 86, 58, 0.09);
 }
 
@@ -1365,7 +1366,7 @@
 
 .trivia-feedback__head strong {
   color: var(--forest);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -1375,7 +1376,7 @@
 
 .trivia-feedback p {
   color: rgba(121, 84, 56, 0.92);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 
@@ -1400,7 +1401,7 @@
 
 .trivia-foot__hint {
   color: rgba(121, 84, 56, 0.78);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -1418,7 +1419,7 @@
   margin-bottom: 7px;
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.49rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   line-height: 1.4;
@@ -1459,7 +1460,7 @@
 .puzzle-level__shape {
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   line-height: 1.3;
 }
@@ -1473,7 +1474,7 @@
 
 .puzzle-level small {
   color: rgba(121, 84, 56, 0.78);
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   line-height: 1.35;
 }
 
@@ -1484,7 +1485,7 @@
   background: rgba(24, 61, 43, 0.08);
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.43rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -1529,7 +1530,7 @@
   border-radius: 6px;
   background: rgba(8, 27, 18, 0.72);
   color: var(--cream);
-  font-size: 0.46rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.25;
   text-align: left;
@@ -1579,13 +1580,13 @@
 
 .puzzle-progress__text strong {
   color: var(--jungle);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
 .puzzle-progress__text span {
   color: rgba(121, 84, 56, 0.74);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -1691,7 +1692,7 @@
   background: rgba(8, 27, 18, 0.58);
   color: rgba(247, 243, 233, 0.74);
   font-family: var(--mono);
-  font-size: 0.4rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   opacity: 0;
   pointer-events: none;
@@ -1730,7 +1731,7 @@
   background: rgba(8, 27, 18, 0.74);
   color: var(--cream);
   font-family: var(--mono);
-  font-size: 0.46rem;
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   backdrop-filter: blur(6px);
@@ -1782,7 +1783,7 @@
 
 .memory-preview__item > span:last-child {
   color: var(--earth);
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -1825,7 +1826,7 @@
   align-items: center;
   gap: 7px;
   color: var(--earth);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -1916,7 +1917,7 @@
 .memory-card__back i {
   color: rgba(247, 243, 233, 0.48);
   font-family: var(--mono);
-  font-size: 0.38rem;
+  font-size: 0.75rem;
   font-style: normal;
   letter-spacing: 0.1em;
   line-height: 1;
@@ -2003,7 +2004,7 @@
   border-radius: 999px;
   background: rgba(247, 243, 233, 0.8);
   color: var(--earth);
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -2068,14 +2069,14 @@
 
 .mission-meter__labels strong {
   color: var(--jungle);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
 .mission-meter__labels span {
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.54rem;
+  font-size: 0.75rem;
 }
 
 .mission-meter__points {
@@ -2099,13 +2100,13 @@
 .mission-meter__points strong small {
   color: var(--earth);
   font-family: var(--sans);
-  font-size: 0.54rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
 .mission-meter__max {
   color: rgba(121, 84, 56, 0.7);
-  font-size: 0.52rem;
+  font-size: 0.75rem;
   line-height: 1.35;
 }
 
@@ -2156,14 +2157,14 @@
 .mission-scene__situation {
   margin-bottom: 12px;
   color: rgba(121, 84, 56, 0.94);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   line-height: 1.7;
 }
 
 .mission-scene__question {
   margin-bottom: 11px;
   color: var(--jungle);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 800;
   line-height: 1.4;
 }
@@ -2205,7 +2206,7 @@
   background: var(--ink);
   color: var(--gold);
   font-family: var(--mono);
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -2218,14 +2219,14 @@
 
 .mission-option__body strong {
   color: var(--jungle);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.4;
 }
 
 .mission-option__body small {
   color: rgba(121, 84, 56, 0.78);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -2252,22 +2253,19 @@
 
 .mission-consequence {
   padding: 15px 16px;
-  border: 1px solid rgba(78, 154, 110, 0.3);
-  border-left: 3px solid #4e9a6e;
-  border-radius: 0 16px 16px 0;
+  border: 1px solid rgba(78, 154, 110, 0.42);
+  border-radius: 16px;
   background: rgba(78, 154, 110, 0.1);
   animation: exploreFade 0.35s var(--ease);
 }
 
 .mission-consequence--warn {
-  border-color: rgba(201, 154, 69, 0.36);
-  border-left-color: var(--gold);
+  border-color: rgba(201, 154, 69, 0.5);
   background: rgba(201, 154, 69, 0.12);
 }
 
 .mission-consequence--bad {
-  border-color: rgba(192, 86, 58, 0.28);
-  border-left-color: #c0563a;
+  border-color: rgba(192, 86, 58, 0.4);
   background: rgba(192, 86, 58, 0.09);
 }
 
@@ -2312,14 +2310,14 @@
 .mission-consequence__head strong {
   display: block;
   color: var(--jungle);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   line-height: 1.4;
 }
 
 .mission-consequence > p {
   color: rgba(121, 84, 56, 0.94);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.65;
 }
 
@@ -2340,7 +2338,7 @@
   background: rgba(247, 243, 233, 0.75);
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.46rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.25;
@@ -2378,7 +2376,7 @@
   align-items: center;
   gap: 6px;
   color: rgba(121, 84, 56, 0.8);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -2412,23 +2410,23 @@
   gap: 9px;
   align-items: center;
   padding: 8px 9px;
-  border-left: 2px solid var(--gold);
+  border: 1px solid rgba(201, 154, 69, 0.4);
   border-radius: 9px;
   background: rgba(255, 253, 248, 0.72);
 }
 
-.mission-summary__item--good { border-left-color: #4e9a6e; }
-.mission-summary__item--bad { border-left-color: #c0563a; }
+.mission-summary__item--good { border-color: rgba(78, 154, 110, 0.5); }
+.mission-summary__item--bad { border-color: rgba(192, 86, 58, 0.42); }
 
 .mission-summary__num {
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.48rem;
+  font-size: 0.75rem;
 }
 
 .mission-summary__item p {
   color: rgba(121, 84, 56, 0.92);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -2439,7 +2437,7 @@
 .mission-summary__pts {
   color: var(--earth);
   font-family: var(--mono);
-  font-size: 0.5rem;
+  font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -2542,7 +2540,7 @@
   .game-card__state {
     top: 11px;
     padding: 5px 9px;
-    font-size: 0.48rem;
+    font-size: 0.75rem;
   }
 
   .game-card__tag {
@@ -2650,7 +2648,7 @@
   }
 
   .memory-card__name {
-    font-size: 0.46rem;
+    font-size: 0.75rem;
   }
 
   .memory-preview {
@@ -2786,7 +2784,7 @@
 
   .memory-card__name {
     padding: 2px 1px 1px;
-    font-size: 0.42rem;
+    font-size: 0.75rem;
   }
 
   .memory-card__back .icon {
