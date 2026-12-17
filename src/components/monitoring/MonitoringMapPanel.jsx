@@ -51,25 +51,25 @@ const OVERVIEW_BLOCKS = [
     key: 'presence',
     icon: 'i-paw',
     title: 'Presencia',
-    text: 'Tres grandes regiones del escenario: Amazonía, Chocó y piedemonte andino. Solo se muestran áreas amplias, nunca coordenadas exactas.',
+    text: 'Amazonía, Chocó y piedemonte andino como regiones amplias, nunca coordenadas exactas.',
   },
   {
     key: 'routes',
     icon: 'i-route',
     title: 'Recorridos',
-    text: 'Dos rutas ilustrativas de desplazamiento entre parches de bosque. No corresponden a un animal real ni a un collar GPS.',
+    text: 'Dos rutas ilustrativas entre parches de bosque; no corresponden a un animal real.',
   },
   {
     key: 'conservation',
     icon: 'i-shield',
     title: 'Conservación',
-    text: 'Áreas protegidas y territorios de conservación cumplen un papel clave como refugio y como nodos del corredor ecológico.',
+    text: 'Áreas protegidas clave como refugio y nodos del corredor ecológico.',
   },
   {
     key: 'threats',
     icon: 'i-alert',
     title: 'Amenazas y cambios',
-    text: 'Cinco escenarios de posible amenaza y tres zonas con cambios observados. Selecciona un marcador para leer la alerta informativa.',
+    text: 'Cinco escenarios de riesgo y tres zonas con cambios. Toca un marcador para leer la alerta.',
   },
 ];
 
@@ -157,7 +157,7 @@ export default function MonitoringMapPanel({ focusThreatId = null }) {
           <Icon name="i-lock" />
           <div>
             <strong>Ubicaciones protegidas</strong>
-            <p>El mapa usa regiones amplias. Ningún punto permite localizar a un jaguar silvestre.</p>
+            <p>Solo regiones amplias. Ningún punto permite localizar a un jaguar silvestre.</p>
           </div>
         </div>
       </aside>
@@ -387,7 +387,7 @@ export default function MonitoringMapPanel({ focusThreatId = null }) {
                 </div>
                 <div className="detail-block">
                   <div className="detail-block__head"><Icon name="i-clock" /><h4>Tendencia observada</h4></div>
-                  <p>{selectedThreat.trend}. Escenario ilustrativo: una alerta real requiere verificación técnica antes de actuar.</p>
+                  <p>{selectedThreat.trend}. Un escenario ilustrativo; una alerta real requiere verificación técnica.</p>
                 </div>
               </div>
               <div className="mon-detail-actions">
@@ -403,8 +403,7 @@ export default function MonitoringMapPanel({ focusThreatId = null }) {
                   <span className="atlas-detail__kicker">Lectura del escenario</span>
                   <h3>Panorama del monitoreo</h3>
                   <p>
-                    Activa o desactiva capas en el panel lateral y toca los marcadores de alerta para consultar qué
-                    situación se ha detectado y por qué podría afectar al jaguar.
+                    Activa capas en el panel lateral y toca los marcadores de alerta para consultar cada escenario.
                   </p>
                 </div>
                 <div className="atlas-detail__stat">

@@ -53,9 +53,8 @@ export default function MonitoringSection() {
           </div>
           <div className="section-head__aside">
             <p className="section-head__lead">
-              Un panel científico para visualizar la ubicación aproximada, el mapa del territorio, las condiciones del
-              hábitat, el paisaje sonoro, la actividad del jaguar y los posibles peligros. Observa, consulta cada
-              indicador y aprende cómo se leería un monitoreo responsable.
+              Seis módulos simulados para leer el territorio, el hábitat, los peligros, la actividad y los sonidos
+              del jaguar. Observa cada indicador y aprende cómo se leería un monitoreo responsable.
             </p>
             <span className="demo-ribbon">
               <i className="demo-ribbon__dot" aria-hidden="true" />
@@ -67,7 +66,7 @@ export default function MonitoringSection() {
         <div className="dashboard reveal" id="dashboard">
           <aside className="dash-nav" aria-label="Módulos del centro de monitoreo">
             <div className="dash-nav__head">
-              <span className="dash-nav__eyebrow">Núcleo de análisis</span>
+              <span className="dash-nav__eyebrow">Módulos de análisis</span>
               <span className="dash-nav__status"><i aria-hidden="true" /> Sesión demo</span>
             </div>
             <div

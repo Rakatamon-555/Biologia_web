@@ -575,13 +575,6 @@
 .habitat-indicator--high .habitat-spark__dot { stroke: #b45235; }
 .habitat-indicator--high .habitat-spark__area { fill: rgba(180, 82, 53, 0.13); }
 
-.habitat-indicator__note {
-  margin-top: auto;
-  color: rgba(121, 84, 56, 0.76);
-  font-size: 0.54rem;
-  line-height: 1.5;
-}
-
 .habitat-zones-head {
   align-items: flex-end;
   margin: 7px 0 0;
@@ -711,59 +704,6 @@
   border-radius: 10px;
   font-size: 0.54rem;
 }
-
-.hazard-summary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.hazard-summary__card {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: rgba(247, 243, 233, 0.74);
-}
-
-.hazard-summary__card > .risk-dot {
-  margin-top: 5px;
-}
-
-.hazard-summary__card > div {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.hazard-summary__card strong {
-  color: var(--jungle);
-  font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-
-.hazard-summary__card span:not(.risk-dot) {
-  color: var(--jungle);
-  font-size: 0.62rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.hazard-summary__card small {
-  color: rgba(121, 84, 56, 0.72);
-  font-size: 0.52rem;
-  line-height: 1.4;
-}
-
-.hazard-summary__card--alto { border-left: 3px solid #c0563a; }
-.hazard-summary__card--moderado { border-left: 3px solid var(--gold); }
-.hazard-summary__card--bajo { border-left: 3px solid #4e9a6e; }
 
 .hazard-grid {
   display: grid;
@@ -905,6 +845,13 @@
   padding: 4px 6px;
   font-size: 0.45rem;
   line-height: 1.25;
+}
+
+.hazard-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  animation: panelFade 0.3s var(--ease);
 }
 
 .hazard-why {
@@ -1686,10 +1633,6 @@
 
   .hazards-filter {
     width: 100%;
-  }
-
-  .hazard-summary {
-    grid-template-columns: 1fr;
   }
 
   .history-summary {

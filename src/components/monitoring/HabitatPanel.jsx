@@ -22,7 +22,7 @@ export default function HabitatPanel() {
       <div className="habitat-state">
         <span className="habitat-state__icon"><Icon name="i-leaf" /></span>
         <div className="habitat-state__body">
-          <span className="panel-kicker">Estado general del hábitat · escenario simulado</span>
+          <span className="panel-kicker">Estado general · escenario simulado</span>
           <h4>{HABITAT_STATE.title}</h4>
           <p>{HABITAT_STATE.text}</p>
         </div>
@@ -54,7 +54,6 @@ export default function HabitatPanel() {
                   className="habitat-spark__dot"
                 />
               </svg>
-              <p className="habitat-indicator__note">{indicator.note}</p>
             </article>
           );
         })}
@@ -63,7 +62,7 @@ export default function HabitatPanel() {
       <div className="panel-heading habitat-zones-head">
         <div>
           <span className="panel-kicker">Lectura por región</span>
-          <h4>Condiciones del hábitat por zona</h4>
+          <h4>Hábitat por zona</h4>
         </div>
         <span className="mini-tag">3 regiones</span>
       </div>
@@ -84,9 +83,8 @@ export default function HabitatPanel() {
       </div>
 
       <p className="fine-print">
-        <Icon name="i-info" /> Los indicadores del hábitat son series simuladas con fines educativos. No provienen de
-        sensores remotos ni de animales monitoreados. En una implementación real se actualizarían desde imágenes
-        satelitales, registros de campo y reportes comunitarios validados.
+        <Icon name="i-info" /> Indicadores y series simulados con fines educativos. No provienen de sensores ni de
+        animales reales.
       </p>
     </div>
   );

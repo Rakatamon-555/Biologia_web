@@ -117,49 +117,32 @@ export default function ActivityPanel() {
       </div>
 
       <div className="dash-stack">
-        <div className="bar-card">
-          <div className="panel-heading">
-            <div><span className="panel-kicker">Distribución horaria</span><h4>Intensidad relativa por franja</h4></div>
-            <span className="mini-tag">Ilustrativo</span>
-          </div>
-          <div className="activity-bars" id="activityBars">
-            {ACTIVITY_HOURS.map((value, hourIndex) => {
-              const level = activityLevel(value);
-              return (
-                <div
-                  key={hourIndex}
-                  className="activity-bar-wrap"
-                  data-level={level}
-                  title={`${pad2(hourIndex)}:00 · ${activityLevelLabel(level)} (patrón ilustrativo)`}
-                >
-                  <div className="activity-bar" style={{ '--h': `${value}%` }} />
-                  <span className="activity-bar-label" aria-hidden={hourIndex % 3 !== 0 ? 'true' : undefined}>
-                    {hourIndex % 3 === 0 ? pad2(hourIndex) : '\u00A0'}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
         <div className="insight-grid">
           <div className="insight-card">
             <svg className="icon" aria-hidden="true"><use href="#i-clock" /></svg>
-            <strong>Crepúsculo</strong>
-            <p>Amanecer y anochecer concentran los picos de desplazamiento y caza.</p>
+            <div>
+              <strong>Crepúsculo</strong>
+              <p>Amanecer y anochecer concentran los picos de caza.</p>
+            </div>
           </div>
           <div className="insight-card">
             <svg className="icon" aria-hidden="true"><use href="#i-paw" /></svg>
-            <strong>Noche</strong>
-            <p>El jaguar puede recorrer largas distancias y marcar su territorio.</p>
+            <div>
+              <strong>Noche</strong>
+              <p>Recorre largas distancias y marca su territorio.</p>
+            </div>
           </div>
           <div className="insight-card">
             <svg className="icon" aria-hidden="true"><use href="#i-leaf" /></svg>
-            <strong>Descanso</strong>
-            <p>Durante las horas centrales del día suele reposar en cobertura densa.</p>
+            <div>
+              <strong>Descanso</strong>
+              <p>En las horas centrales del día reposa en cobertura densa.</p>
+            </div>
           </div>
         </div>
-        <p className="fine-print">La visualización representa un patrón general descrito en la literatura científica. No es el registro de un individuo ni una predicción en tiempo real.</p>
+        <p className="fine-print">
+          Patrón general ilustrativo descrito en la literatura científica; no es el registro de un animal real.
+        </p>
       </div>
     </div>
   );

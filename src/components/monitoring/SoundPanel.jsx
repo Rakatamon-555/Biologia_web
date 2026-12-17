@@ -417,7 +417,7 @@ export default function SoundPanel({ active }) {
     <div className="dash-grid dash-grid--sound">
       <div className="sound-card">
         <div className="panel-heading">
-          <div><span className="panel-kicker">Muestra de interfaz</span><h4>Análisis del paisaje sonoro</h4></div>
+          <div><span className="panel-kicker">Demostración</span><h4>Análisis del paisaje sonoro</h4></div>
           <span className="pill pill--outline">Audio sintético</span>
         </div>
 
@@ -493,7 +493,7 @@ export default function SoundPanel({ active }) {
         </div>
         <div className="callout callout--dark">
           <Icon name="i-info" />
-          <div><strong>Una herramienta, no una verdad automática</strong><p>El audio de esta demostración es sintético. En campo, toda clasificación debe ser revisada por especialistas y contrastada con otras fuentes.</p></div>
+          <div><strong>Una herramienta, no una verdad automática</strong><p>El audio es sintético. Toda clasificación real debe ser revisada por especialistas y contrastada con otras fuentes.</p></div>
         </div>
       </div>
     </div>

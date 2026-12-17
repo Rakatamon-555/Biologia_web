@@ -16,9 +16,9 @@ export const MONITORING_TABS = [
     label: 'Ubicación',
     short: 'Zonas aproximadas',
     icon: 'i-gps',
-    topbarLabel: 'Módulo 01 · Privacidad de ubicaciones',
+    topbarLabel: 'Módulo 01 · Privacidad',
     topbarTitle: 'Ubicación aproximada',
-    readout: 'Zonas amplias · sin coordenadas',
+    readout: 'Sin coordenadas exactas',
   },
   {
     id: 'mapa',
@@ -26,7 +26,7 @@ export const MONITORING_TABS = [
     label: 'Mapa',
     short: 'Capas del territorio',
     icon: 'i-map',
-    topbarLabel: 'Módulo 02 · Cartografía interactiva',
+    topbarLabel: 'Módulo 02 · Cartografía',
     topbarTitle: 'Mapa de monitoreo',
     readout: 'Capas simuladas',
   },
@@ -34,10 +34,10 @@ export const MONITORING_TABS = [
     id: 'habitat',
     index: '03',
     label: 'Hábitat',
-    short: 'Condiciones actuales',
+    short: 'Salud del hábitat',
     icon: 'i-tree',
-    topbarLabel: 'Módulo 03 · Salud del ecosistema',
-    topbarTitle: 'Condiciones del hábitat',
+    topbarLabel: 'Módulo 03 · Hábitat',
+    topbarTitle: 'Estado del hábitat',
     readout: 'Indicadores simulados',
   },
   {
@@ -46,9 +46,9 @@ export const MONITORING_TABS = [
     label: 'Peligros',
     short: 'Riesgo y alertas',
     icon: 'i-alert',
-    topbarLabel: 'Módulo 04 · Detección de posibles peligros',
+    topbarLabel: 'Módulo 04 · Peligros',
     topbarTitle: 'Peligros y alertas',
-    readout: 'Alertas informativas',
+    readout: 'Alertas ilustrativas',
   },
   {
     id: 'actividad',
@@ -56,8 +56,8 @@ export const MONITORING_TABS = [
     label: 'Actividad',
     short: 'Ritmo de 24 horas',
     icon: 'i-moon',
-    topbarLabel: 'Módulo 05 · Patrones de actividad',
-    topbarTitle: 'Actividad',
+    topbarLabel: 'Módulo 05 · Actividad',
+    topbarTitle: 'Actividad diaria',
     readout: 'Patrón general',
   },
   {
@@ -66,7 +66,7 @@ export const MONITORING_TABS = [
     label: 'Sonidos',
     short: 'Paisaje sonoro',
     icon: 'i-sound',
-    topbarLabel: 'Módulo 06 · Bioacústica demostrativa',
+    topbarLabel: 'Módulo 06 · Sonido',
     topbarTitle: 'Paisaje sonoro',
     readout: 'Audio sintético',
   },
@@ -84,21 +84,18 @@ export const HAZARDS = [
     risk: 'alto',
     lon: -76.05,
     lat: 0.18,
-    zone: 'Amazonía norte · sector ilustrativo',
+    zone: 'Amazonía norte · ilustrativo',
     title: 'Pérdida de cobertura arbórea',
-    summary:
-      'El escenario simulado muestra una reducción del dosel cerca de un área prioritaria para el jaguar. La pérdida de bosque es la amenaza más extendida para su supervivencia.',
-    why:
-      'Sin cobertura densa el jaguar pierde refugio y presas, debe atravesar zonas abiertas y queda más expuesto a la caza y a los conflictos.',
-    signals: ['Pérdida de dosel estimada: 4,2 % en 12 meses', 'Nuevas trochas asociadas al borde del bosque', 'Dato demostrativo'],
+    summary: 'El escenario simulado muestra pérdida de dosel en un área prioritaria para el jaguar.',
+    why: 'Sin cobertura densa pierde refugio y presas, y queda más expuesto a la caza.',
+    signals: ['Pérdida de dosel: 4,2 % en 12 meses', 'Nuevas trochas en el borde del bosque', 'Dato demostrativo'],
     trend: 'Al alza',
-    action:
-      'Verificar con imágenes satelitales de distintas fechas y con reportes de guardaparques y comunidades antes de calificarla como alerta real.',
+    action: 'Confirmar con imágenes satelitales y reportes locales antes de considerarla una alerta real.',
     protocol: [
-      'Contrastar la detección con varias fuentes para descartar nubes, sombras o cambios estacionales.',
-      'Confirmar en campo la pérdida de cobertura solo si existen condiciones de seguridad.',
-      'Identificar si el área coincide con territorios sensibles para el jaguar y priorizar la verificación.',
-      'Activar los canales institucionales competentes y documentar el caso sin exponer ubicaciones exactas.',
+      'Contrastar la detección con varias fuentes para descartar nubes o cambios estacionales.',
+      'Verificar en campo solo si existen condiciones de seguridad.',
+      'Priorizar las áreas sensibles para el jaguar.',
+      'Reportar por canales institucionales sin exponer ubicaciones exactas.',
     ],
   },
   {
@@ -108,21 +105,18 @@ export const HAZARDS = [
     risk: 'alto',
     lon: -77.72,
     lat: -2.42,
-    zone: 'Amazonía sur · sector ilustrativo',
+    zone: 'Amazonía sur · ilustrativo',
     title: 'Anomalías térmicas persistentes',
-    summary:
-      'Se detectan focos de calor anómalos en un paisaje con bosque estacionalmente seco. En temporada seca, un solo incendio puede recorrer miles de hectáreas.',
-    why:
-      'El fuego destruye nidos, refugios y presas. El jaguar debe desplazarse a parches más pequeños, donde compite por alimento y espacio.',
-    signals: ['Dos anomalías térmicas persistentes en 48 h', 'Humedad relativa baja y viento del sureste', 'Dato demostrativo'],
+    summary: 'Focos de calor anómalos en un paisaje de bosque estacionalmente seco.',
+    why: 'El fuego destruye refugios y presas y empuja al jaguar a parches más pequeños.',
+    signals: ['Dos anomalías térmicas en 48 h', 'Humedad baja y viento del sureste', 'Dato demostrativo'],
     trend: 'Temporada seca',
-    action:
-      'Confirmar la anomalía con más de una fuente satelital y priorizar la seguridad de las personas y las comunidades antes que cualquier intervención.',
+    action: 'Confirmar con varias fuentes satelitales y priorizar la seguridad de las personas.',
     protocol: [
-      'Confirmar el evento con varias fuentes satelitales y revisar viento y condiciones del tiempo.',
-      'Coordinar de inmediato con gestión de riesgos, comunidades y cuerpos de respuesta.',
-      'No exponer ubicaciones sensibles ni promover el ingreso de personas no autorizadas.',
-      'Evaluar el impacto sobre el hábitat y documentar el evento para el seguimiento posterior.',
+      'Confirmar el evento con varias fuentes satelitales y revisar el clima.',
+      'Coordinar con gestión de riesgos, comunidades y cuerpos de respuesta.',
+      'No exponer ubicaciones sensibles ni promover ingresos no autorizados.',
+      'Evaluar el impacto en el hábitat y documentarlo.',
     ],
   },
   {
@@ -132,21 +126,18 @@ export const HAZARDS = [
     risk: 'moderado',
     lon: -78.45,
     lat: -1.35,
-    zone: 'Piedemonte andino · sector ilustrativo',
+    zone: 'Piedemonte andino · ilustrativo',
     title: 'Bosque dividido en parches',
-    summary:
-      'Vías, cultivos y asentamientos separan los bloques de bosque del corredor andino-amazónico. El escenario simulado muestra un aumento de la distancia entre fragmentos.',
-    why:
-      'El aislamiento reduce el intercambio genético, disminuye las presas disponibles y obliga al jaguar a cruzar zonas riesgosas para encontrar pareja o alimento.',
-    signals: ['Conectividad estimada: 57 % del escenario base', 'Tres corredores con presión creciente', 'Dato demostrativo'],
+    summary: 'Vías, cultivos y asentamientos separan los bloques de bosque del corredor andino-amazónico.',
+    why: 'El aislamiento reduce el intercambio genético y obliga al jaguar a cruzar zonas riesgosas.',
+    signals: ['Conectividad: 57 % del escenario base', 'Tres corredores con presión creciente', 'Dato demostrativo'],
     trend: 'Estable con presión',
-    action:
-      'Priorizar la restauración de corredores riparios y pasos de fauna donde la distancia entre fragmentos es menor.',
+    action: 'Restaurar corredores riparios y pasos de fauna donde los fragmentos están más cerca.',
     protocol: [
       'Mapear los parches de bosque y las rutas potenciales de conexión.',
-      'Identificar fincas y comunidades dispuestas a participar en corredores productivos.',
+      'Identificar fincas y comunidades dispuestas a participar.',
       'Restaurar vegetación nativa en quebradas y bordes de bosque.',
-      'Monitorear el uso de los corredores con cámaras trampa y reportes locales.',
+      'Monitorear el uso de los corredores con reportes locales.',
     ],
   },
   {
@@ -156,21 +147,18 @@ export const HAZARDS = [
     risk: 'moderado',
     lon: -79.08,
     lat: 0.88,
-    zone: 'Chocó ecuatoriano · sector ilustrativo',
+    zone: 'Chocó ecuatoriano · ilustrativo',
     title: 'Presencia humana en zona sensible',
-    summary:
-      'Registros simulados de cámaras y reportes comunitarios sugieren ingreso de personas a un sector con remanentes de bosque importantes para el jaguar.',
-    why:
-      'La presencia humana sostenida puede ahuyentar a las presas, aumentar el riesgo de cacería y provocar encuentros que terminan en represalias contra el jaguar.',
-    signals: ['Aumento de ingresos en horario nocturno', 'Ruido de motores y luces en el borde del bosque', 'Dato demostrativo'],
+    summary: 'Registros simulados sugieren ingreso de personas a un sector sensible para el jaguar.',
+    why: 'La presencia humana ahuyenta presas y aumenta el riesgo de cacería y represalias.',
+    signals: ['Más ingresos en horario nocturno', 'Motores y luces en el borde del bosque', 'Dato demostrativo'],
     trend: 'En observación',
-    action:
-      'Revisar los registros con guardaparques y comunidades, priorizando siempre la seguridad de las personas y evitando confrontaciones.',
+    action: 'Revisar los registros con guardaparques y comunidades, priorizando la seguridad de las personas.',
     protocol: [
-      'Contrastar los registros de cámaras con información de guardaparques y comunidades.',
-      'Priorizar la seguridad de las personas y la fauna antes de cualquier acción.',
-      'Coordinar patrullajes comunitarios o institucionales según los protocolos locales.',
-      'Documentar lo observado por canales oficiales, sin difundir coordenadas ni exponer a informantes.',
+      'Contrastar los registros con información de guardaparques y comunidades.',
+      'Priorizar la seguridad de las personas y la fauna.',
+      'Coordinar patrullajes según los protocolos locales.',
+      'Documentar por canales oficiales, sin difundir coordenadas.',
     ],
   },
   {
@@ -180,21 +168,18 @@ export const HAZARDS = [
     risk: 'moderado',
     lon: -77.55,
     lat: -0.25,
-    zone: 'Borde agrícola y ganadero · sector ilustrativo',
+    zone: 'Borde agrícola y ganadero · ilustrativo',
     title: 'Posible acercamiento al ganado',
-    summary:
-      'El escenario simulado muestra un aumento de reportes de ataques a animales domésticos en fincas cercanas a fragmentos de bosque, coincidiendo con menor disponibilidad de presas.',
-    why:
-      'Cuando escasean las presas naturales, el jaguar puede acercarse al ganado. Las represalias posteriores son una de las principales causas de muerte de jaguares.',
-    signals: ['Tres reportes comunitarios en el último trimestre', 'Presas naturales estimadas a la baja', 'Dato demostrativo'],
+    summary: 'Aumentan los reportes simulados de ataques a animales domésticos cerca de fragmentos de bosque.',
+    why: 'Cuando escasean las presas, el jaguar se acerca al ganado y sufre represalias.',
+    signals: ['Tres reportes comunitarios en el trimestre', 'Presas naturales a la baja', 'Dato demostrativo'],
     trend: 'En aumento',
-    action:
-      'Promover ganadería preventiva (cercas eléctricas, vigilancia nocturna) y acompañamiento técnico a los productores, sin señalar culpables.',
+    action: 'Promover ganadería preventiva y acompañamiento técnico, sin señalar culpables.',
     protocol: [
       'Escuchar a las familias afectadas y registrar los hechos con respeto.',
-      'Proponer medidas preventivas y esquemas de apoyo técnico o compensación.',
+      'Proponer medidas preventivas y apoyo técnico o compensación.',
       'Mantener la información sensible solo en el equipo autorizado.',
-      'Evaluar la evolución del conflicto y ajustar las medidas con la comunidad.',
+      'Evaluar la evolución y ajustar las medidas con la comunidad.',
     ],
   },
   {
@@ -204,32 +189,23 @@ export const HAZARDS = [
     risk: 'bajo',
     lon: -76.8,
     lat: -1.65,
-    zone: 'Monitoreo regional · sector ilustrativo',
+    zone: 'Monitoreo regional · ilustrativo',
     title: 'Variabilidad del clima y sequías',
-    summary:
-      'Los registros simulados muestran lluvias por debajo del promedio en algunos meses y temperaturas algo más altas. Los cambios graduales del clima modifican la disponibilidad de agua y presas.',
-    why:
-      'Sequías más prolongadas reducen las fuentes de agua, afectan la vegetación y concentran a las presas y a los jaguares en los pocos sitios con humedad, aumentando su vulnerabilidad.',
-    signals: ['Lluvia 12 % por debajo del promedio estacional', 'Nivel de quebradas en descenso', 'Dato demostrativo'],
+    summary: 'Lluvias por debajo del promedio y temperaturas algo más altas en el escenario simulado.',
+    why: 'Las sequías reducen el agua y concentran presas y jaguares en pocos sitios húmedos.',
+    signals: ['Lluvia 12 % bajo el promedio estacional', 'Quebradas en descenso', 'Dato demostrativo'],
     trend: 'Seguimiento continuo',
-    action:
-      'Mantener el monitoreo de fuentes de agua y priorizar la conservación de bosques riparios y humedales.',
+    action: 'Mantener el monitoreo del agua y proteger bosques riparios y humedales.',
     protocol: [
-      'Dar seguimiento a las series de lluvia, temperatura y caudal de las quebradas.',
+      'Seguir las series de lluvia, temperatura y caudal.',
       'Identificar fuentes de agua críticas para la fauna y las comunidades.',
-      'Proteger y restaurar la vegetación ribereña que mantiene la humedad del suelo.',
-      'Compartir los resultados con la comunidad educativa y los equipos de conservación.',
+      'Proteger y restaurar la vegetación ribereña.',
+      'Compartir los resultados con la comunidad educativa.',
     ],
   },
 ];
 
 export const HAZARD_MAP = Object.fromEntries(HAZARDS.map((hazard) => [hazard.id, hazard]));
-
-export const RISK_SUMMARY = [
-  { id: 'alto', count: 2, label: 'Alertas de riesgo alto', note: 'Requieren verificación prioritaria.' },
-  { id: 'moderado', count: 3, label: 'Escenarios de riesgo moderado', note: 'En observación y seguimiento.' },
-  { id: 'bajo', count: 1, label: 'Escenario de riesgo bajo', note: 'Monitoreo continuo.' },
-];
 
 // ---------------------------------------------------------------------------
 // Condiciones del hábitat (indicadores simulados)
@@ -245,7 +221,6 @@ export const HABITAT_INDICATORS = [
     status: 'Estable',
     tone: 'good',
     delta: '+1,2',
-    note: 'Dosel continuo en las zonas prioritarias del escenario.',
     series: [68, 69, 70, 70, 71, 71, 72, 72, 72, 73, 72, 72],
   },
   {
@@ -257,7 +232,6 @@ export const HABITAT_INDICATORS = [
     status: 'Favorable',
     tone: 'good',
     delta: '+2,0',
-    note: 'Ríos, quebradas y humedales con caudal dentro del rango esperado.',
     series: [74, 76, 78, 79, 78, 80, 81, 81, 82, 81, 80, 81],
   },
   {
@@ -269,7 +243,6 @@ export const HABITAT_INDICATORS = [
     status: 'Atención',
     tone: 'mid',
     delta: '−4,0',
-    note: 'Índice simulado de pecaríes, venados y roedores grandes.',
     series: [72, 71, 70, 69, 70, 68, 67, 67, 66, 65, 64, 64],
   },
   {
@@ -281,7 +254,6 @@ export const HABITAT_INDICATORS = [
     status: 'En riesgo',
     tone: 'high',
     delta: '−3,0',
-    note: 'Facilidad del jaguar para moverse entre fragmentos de bosque.',
     series: [64, 63, 62, 62, 61, 60, 59, 59, 58, 58, 57, 57],
   },
   {
@@ -293,15 +265,13 @@ export const HABITAT_INDICATORS = [
     status: 'Vigilancia',
     tone: 'mid',
     delta: '+5,0',
-    note: 'Índice simulado de vías, asentamientos y actividades en el entorno.',
     series: [28, 29, 30, 31, 32, 32, 33, 34, 35, 36, 37, 38],
   },
 ];
 
 export const HABITAT_STATE = {
   title: 'Vigilancia preventiva',
-  text:
-    'El hábitat del escenario conserva buena cobertura y agua, pero la conectividad y la disponibilidad de presas muestran señales de atención. La presión humana va en aumento.',
+  text: 'Buena cobertura y agua; conectividad y presas en atención. La presión humana va en aumento.',
   label: 'Estado general del hábitat',
 };
 
@@ -312,7 +282,7 @@ export const HABITAT_ZONES = [
     icon: 'i-tree',
     state: 'Buen estado relativo',
     tone: 'good',
-    text: 'Mayor extensión de bosque continuo y fuentes de agua estables. La presión se concentra en los bordes agrícolas y vías nuevas.',
+    text: 'Mayor extensión de bosque continuo y agua estable; la presión se concentra en los bordes agrícolas.',
   },
   {
     id: 'piedemonte',
@@ -320,7 +290,7 @@ export const HABITAT_ZONES = [
     icon: 'i-route',
     state: 'Conectividad en riesgo',
     tone: 'mid',
-    text: 'Corredor clave entre Andes y Amazonía. La cobertura está fragmentada por cultivos, carreteras y asentamientos.',
+    text: 'Corredor clave entre Andes y Amazonía, fragmentado por cultivos, vías y asentamientos.',
   },
   {
     id: 'choco',
@@ -328,7 +298,6 @@ export const HABITAT_ZONES = [
     icon: 'i-leaf',
     state: 'Fragmentación crítica',
     tone: 'high',
-    text: 'Bosque muy húmedo y biodiverso, pero reducido a remanentes. Cada fragmento protegido es vital para el jaguar.',
+    text: 'Bosque muy húmedo reducido a remanentes; cada fragmento protegido es vital.',
   },
 ];
-

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { HAZARDS, RISK_META, RISK_SUMMARY } from '../../data/monitoring.js';
+import { HAZARDS, RISK_META } from '../../data/monitoring.js';
 import Icon from '../Icon.jsx';
 
 const FILTERS = [
@@ -11,7 +11,7 @@ const FILTERS = [
 
 export default function HazardsPanel({ onShowOnMap }) {
   const [filter, setFilter] = useState('todos');
-  const [openIds, setOpenIds] = useState([]);
+  const [openId, setOpenId] = useState(null);
 
   const counts = useMemo(() => {
     const base = { todos: HAZARDS.length, alto: 0, moderado: 0, bajo: 0 };
@@ -23,21 +23,18 @@ export default function HazardsPanel({ onShowOnMap }) {
 
   const filtered = filter === 'todos' ? HAZARDS : HAZARDS.filter((hazard) => hazard.risk === filter);
 
-  const toggleProtocol = (id) => {
-    setOpenIds((previous) =>
-      previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id]
-    );
+  const toggleCard = (id) => {
+    setOpenId((previous) => (previous === id ? null : id));
   };
 
   return (
     <div className="hazards-panel">
       <div className="hazards-head">
         <div>
-          <span className="panel-kicker">Alertas informativas · escenarios simulados</span>
-          <h4>Posibles peligros para el jaguar y su hábitat</h4>
+          <span className="panel-kicker">Escenarios simulados</span>
+          <h4>Posibles peligros para el jaguar</h4>
           <p>
-            Explora los escenarios detectados en el monitoreo demostrativo. Cada uno indica el nivel de riesgo, por
-            qué podría afectar al jaguar y qué pasos educativos ayudan a verificarlo.
+            Filtra por nivel de riesgo y abre cada ficha para ver por qué afecta al jaguar y cómo verificarlo.
           </p>
         </div>
         <div className="seg-control hazards-filter" role="group" aria-label="Filtrar escenarios por nivel de riesgo">
@@ -47,7 +44,10 @@ export default function HazardsPanel({ onShowOnMap }) {
               type="button"
               className={filter === item.id ? 'is-active' : ''}
               aria-pressed={filter === item.id}
-              onClick={() => setFilter(item.id)}
+              onClick={() => {
+                setFilter(item.id);
+                setOpenId(null);
+              }}
             >
               {item.label} · {counts[item.id]}
             </button>
@@ -55,23 +55,10 @@ export default function HazardsPanel({ onShowOnMap }) {
         </div>
       </div>
 
-      <div className="hazard-summary">
-        {RISK_SUMMARY.map((item) => (
-          <div className={`hazard-summary__card hazard-summary__card--${item.id}`} key={item.id}>
-            <span className={`risk-dot risk-dot--${item.id}`} aria-hidden="true" />
-            <div>
-              <strong>{item.count}</strong>
-              <span>{item.label}</span>
-              <small>{item.note}</small>
-            </div>
-          </div>
-        ))}
-      </div>
-
       <div className="hazard-grid">
         {filtered.map((hazard) => {
           const meta = RISK_META[hazard.risk];
-          const expanded = openIds.includes(hazard.id);
+          const expanded = openId === hazard.id;
           return (
             <article className={`hazard-card hazard-card--${hazard.risk}`} key={hazard.id}>
               <div className="hazard-card__top">
@@ -88,31 +75,33 @@ export default function HazardsPanel({ onShowOnMap }) {
               <h5>{hazard.title}</h5>
               <p className="hazard-card__summary">{hazard.summary}</p>
 
-              <div className="alert-signals">
-                {hazard.signals.map((signal) => (
-                  <span key={signal} className={signal === 'Dato demostrativo' ? 'sim-label' : undefined}>
-                    {signal}
-                  </span>
-                ))}
-              </div>
-
-              <div className="hazard-why">
-                <strong><Icon name="i-paw" /> ¿Por qué podría afectar al jaguar?</strong>
-                <p>{hazard.why}</p>
-              </div>
-
               {expanded && (
-                <div className="hazard-protocol">
-                  <span className="hazard-protocol__title"><Icon name="i-shield" /> Protocolo educativo sugerido</span>
-                  <ol>
-                    {hazard.protocol.map((step, index) => (
-                      <li key={step}>
-                        <span>{index + 1}</span>
-                        <p>{step}</p>
-                      </li>
+                <div className="hazard-detail">
+                  <div className="hazard-why">
+                    <strong><Icon name="i-paw" /> ¿Por qué afecta al jaguar?</strong>
+                    <p>{hazard.why}</p>
+                  </div>
+
+                  <div className="alert-signals">
+                    {hazard.signals.map((signal) => (
+                      <span key={signal} className={signal === 'Dato demostrativo' ? 'sim-label' : undefined}>
+                        {signal}
+                      </span>
                     ))}
-                  </ol>
-                  <p className="hazard-protocol__note"><strong>Recomendación:</strong> {hazard.action}</p>
+                  </div>
+
+                  <div className="hazard-protocol">
+                    <span className="hazard-protocol__title"><Icon name="i-shield" /> Cómo verificarlo</span>
+                    <ol>
+                      {hazard.protocol.map((step, index) => (
+                        <li key={step}>
+                          <span>{index + 1}</span>
+                          <p>{step}</p>
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="hazard-protocol__note"><strong>Recomendación:</strong> {hazard.action}</p>
+                  </div>
                 </div>
               )}
 
@@ -121,9 +110,9 @@ export default function HazardsPanel({ onShowOnMap }) {
                   type="button"
                   className="hazard-toggle"
                   aria-expanded={expanded}
-                  onClick={() => toggleProtocol(hazard.id)}
+                  onClick={() => toggleCard(hazard.id)}
                 >
-                  <Icon name="i-chevron" /> {expanded ? 'Ocultar protocolo' : 'Ver protocolo educativo'}
+                  <Icon name="i-chevron" /> {expanded ? 'Ocultar ficha' : 'Ver ficha'}
                 </button>
                 <button type="button" className="hazard-map-link" onClick={() => onShowOnMap(hazard.id)}>
                   <Icon name="i-map" /> Ver en el mapa
@@ -141,10 +130,10 @@ export default function HazardsPanel({ onShowOnMap }) {
       <div className="callout callout--dark callout--alerts">
         <Icon name="i-info" />
         <div>
-          <strong>Detección demostrativa, no una alerta real</strong>
+          <strong>Escenarios ilustrativos, no alertas reales</strong>
           <p>
-            Los niveles de riesgo y las alertas son escenarios ilustrativos. Una alerta real requiere verificación
-            técnica, protocolos institucionales y coordinación con las autoridades competentes y las comunidades.
+            Los niveles de riesgo son demostrativos. Una alerta real exige verificación técnica y coordinación con
+            autoridades y comunidades.
           </p>
         </div>
       </div>
