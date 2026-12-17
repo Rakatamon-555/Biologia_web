@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSite } from '../../context/SiteContext.jsx';
 import {
   ECOSYSTEMS,
@@ -39,7 +39,6 @@ export default function ExploreSection() {
   const [guideText, setGuideText] = useState(ECOSYSTEM_MAP.amazonia.yagui.intro);
   const [guideMood, setGuideMood] = useState('feliz');
   const [activeThumb, setActiveThumb] = useState(0);
-  const [activeSpot, setActiveSpot] = useState(null);
   const [focusedAnimalId, setFocusedAnimalId] = useState(null);
 
   const ecosystem = ECOSYSTEM_MAP[selectedId];
@@ -62,22 +61,6 @@ export default function ExploreSection() {
   const completedCount = completed.length;
   const allCompleted = completedCount === ECOSYSTEMS.length;
 
-  const selectEcosystem = useCallback(
-    (id) => {
-      if (!ECOSYSTEM_MAP[id] || id === selectedId) return;
-      const next = ECOSYSTEM_MAP[id];
-      setSelectedId(id);
-      setActiveThumb(0);
-      setActiveSpot(null);
-      setFocusedAnimalId(null);
-      setGuideText(next.yagui.intro);
-      setGuideMood('feliz');
-      rewardsApi.visitEcosystem(id);
-      yagui.say(next.yagui.intro, 'emocionado', { duration: 6200 });
-    },
-    [selectedId, rewardsApi, yagui]
-  );
-
   const announceBadges = useCallback(
     (newBadges = []) => {
       newBadges.forEach((badge) => showToast(`¡Nueva insignia: ${badge.name}!`, badge.icon));
@@ -97,30 +80,37 @@ export default function ExploreSection() {
     [completed.length, showToast, yagui]
   );
 
-  const handleSpot = useCallback(
-    (spot) => {
-      setActiveSpot(spot);
-      const result = rewardsApi.discoverSpot(selectedId, spot.id, spot.title);
-      if (result.already) {
-        setGuideMood('feliz');
-        setGuideText(`${spot.title}: ${spot.curiosity}`);
-        return;
-      }
-      const total = result.awarded;
-      setGuideMood('emocionado');
-      setGuideText(`¡Descubrimiento! ${spot.curiosity}${total > 0 ? ` Sumaste +${total} pts.` : ''}`);
-      yagui.say(`¡Bien visto, explorador! ${spot.curiosity}`, 'emocionado', { duration: 5000 });
-      if (total > 0) {
-        showToast(`Pista descubierta: ${spot.title} · +${total} pts`, 'i-sparkles');
-      }
+  const selectEcosystem = useCallback(
+    (id) => {
+      if (!ECOSYSTEM_MAP[id] || id === selectedId) return;
+      const next = ECOSYSTEM_MAP[id];
+      setSelectedId(id);
+      setActiveThumb(0);
+      setFocusedAnimalId(null);
+      setGuideText(next.yagui.intro);
+      setGuideMood('feliz');
+      const result = rewardsApi.visitEcosystem(id);
+      yagui.say(next.yagui.intro, 'emocionado', { duration: 6200 });
       if (result.completedNow) {
-        showToast(`¡Parada completada: ${ecosystem.name}! +${EXPLORE_POINTS.complete} pts extra.`, 'i-trophy');
+        setGuideMood('emocionado');
+        showToast(`¡Parada completada: ${next.name}! +${result.awarded} pts`, 'i-trophy');
+        announceBadges(result.newBadges);
         celebrateIfFinished(true);
       }
-      announceBadges(result.newBadges);
     },
-    [rewardsApi, selectedId, ecosystem, showToast, yagui, announceBadges, celebrateIfFinished]
+    [selectedId, rewardsApi, yagui, showToast, announceBadges, celebrateIfFinished]
   );
+
+  useEffect(() => {
+    const result = rewardsApi.visitEcosystem(selectedId);
+    if (result.completedNow) {
+      setGuideMood('emocionado');
+      celebrateIfFinished(true);
+    }
+    if (result.newBadges?.length) announceBadges(result.newBadges);
+    // Solo se ejecuta al montar la sección para registrar la parada inicial.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleAnimal = useCallback(
     (animal) => {
@@ -178,7 +168,6 @@ export default function ExploreSection() {
               <div className="explore-complete__foot">
                 <div className="explore-complete__stats">
                   <span><strong>{completedCount}/3</strong> paradas</span>
-                  <span><strong>{explore.discovered.length}</strong> pistas</span>
                   <span><strong>{explore.species.length}</strong> especies</span>
                   <span><strong>{explore.points}</strong> pts</span>
                 </div>
@@ -268,34 +257,9 @@ export default function ExploreSection() {
                 {isCompleted ? (
                   <span className="explore-chip explore-chip--done"><Icon name="i-check" /> Parada completada</span>
                 ) : (
-                  <span className="explore-chip">{isScene ? 'Toca las pistas de la foto' : 'Galería de paisaje'}</span>
+                  <span className="explore-chip">{isScene ? 'Escena de exploración' : 'Galería de paisaje'}</span>
                 )}
               </div>
-
-              {isScene && (
-                <div className="explore-hotspots">
-                  {ecosystem.hotspots.map((spot) => {
-                    const found = explore.discovered.includes(`${ecosystem.id}:${spot.id}`);
-                    const active = activeSpot?.id === spot.id;
-                    return (
-                      <button
-                        key={spot.id}
-                        type="button"
-                        className={`explore-hotspot${found ? ' is-found' : ''}${active ? ' is-active' : ''}${spot.y < 35 ? ' tip-below' : ''}${spot.x > 72 ? ' tip-left' : ''}`}
-                        style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
-                        onClick={() => handleSpot(spot)}
-                        aria-label={`${found ? 'Revisar' : 'Descubrir'} pista: ${spot.label}`}
-                      >
-                        <span className="explore-hotspot__ring" aria-hidden="true" />
-                        <span className="explore-hotspot__dot">
-                          <Icon name={found ? 'i-check' : spot.icon} />
-                        </span>
-                        <span className="explore-hotspot__tip">{spot.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
 
               <span className="explore-stage__credit">Fotografía de referencia · {isScene ? 'escena de exploración' : activeImage.label}</span>
             </div>
@@ -308,7 +272,6 @@ export default function ExploreSection() {
                   className={`explore-thumb${index === activeThumb ? ' is-active' : ''}`}
                   onClick={() => {
                     setActiveThumb(index);
-                    setActiveSpot(null);
                   }}
                   aria-pressed={index === activeThumb}
                   aria-label={`Ver ${thumb.label}: ${thumb.alt}`}
@@ -318,26 +281,6 @@ export default function ExploreSection() {
                 </button>
               ))}
             </div>
-
-            {activeSpot ? (
-              <article className="explore-spot-card" aria-live="polite">
-                <span className="explore-spot-card__icon"><Icon name={activeSpot.icon} /></span>
-                <div className="explore-spot-card__body">
-                  <span className="panel-kicker">Pista descubierta · Curiosidad</span>
-                  <h4>{activeSpot.title}</h4>
-                  <p>{activeSpot.text}</p>
-                  <span className="explore-spot-card__fact"><Icon name="i-sparkles" /> {activeSpot.curiosity}</span>
-                </div>
-                <span className="explore-spot-card__points">
-                  {explore.discovered.includes(`${ecosystem.id}:${activeSpot.id}`) ? `+${EXPLORE_POINTS.hotspot} pts` : ''}
-                </span>
-              </article>
-            ) : (
-              <p className="explore-hint">
-                <Icon name="i-paw" />
-                <span>{isScene ? 'Toca las pistas sobre la fotografía para descubrir curiosidades de este ecosistema.' : 'Estás viendo la galería. Vuelve a la «Escena» para explorar las pistas.'}</span>
-              </p>
-            )}
           </div>
 
           <div className="explore-copy">

@@ -204,7 +204,7 @@ export default function Yagui() {
                   onClick={() =>
                     goTo(
                       'explora',
-                      '¡Vamos a explorar el hogar del jaguar! Elige una parada y toca las pistas para descubrir sus secretos.',
+                      '¡Vamos a explorar el hogar del jaguar! Elige una parada y descubre sus secretos.',
                       'emocionado'
                     )
                   }

@@ -6,12 +6,12 @@ export const EXPLORE_INTRO = {
   kicker: 'Recorrido virtual · 3 paradas',
   title: 'Expedición virtual',
   lead:
-    'Acompaña a Yagui en un recorrido por los ecosistemas de Ecuador donde habita el jaguar. Explora paisajes, descubre especies y encuentra pistas con curiosidades; tu progreso se guarda automáticamente.',
+    'Acompaña a Yagui en un recorrido por los ecosistemas de Ecuador donde habita el jaguar. Explora paisajes, descubre especies y conoce las curiosidades de cada parada; tu progreso se guarda automáticamente.',
   yaguiWelcome:
     '¡Hola, explorador! Soy Yagui y te acompañaré a descubrir los secretos de la selva. Toca el mapa de Ecuador o elige una parada para comenzar la expedición.',
   completionTitle: '¡Expedición virtual completada!',
   completionText:
-    '¡Lo lograste, explorador! Recorriste los tres grandes hábitats del jaguar en Ecuador, descubriste todas sus pistas y conociste a sus vecinos. Ahora sabes por qué proteger cada bosque es proteger al jaguar.',
+    '¡Lo lograste, explorador! Recorriste los tres grandes hábitats del jaguar en Ecuador y conociste a sus vecinos. Ahora sabes por qué proteger cada bosque es proteger al jaguar.',
   completionKicker: 'Felicitación · 3 de 3 paradas',
 };
 
@@ -42,8 +42,7 @@ export const ECOSYSTEMS = [
       'La Amazonía es el refugio más extenso del jaguar: sus bosques continuos, ríos y presas abundantes le dan territorio, agua y alimento.',
     yagui: {
       intro:
-        '¡Primera parada, explorador! Estamos en la Amazonía, el hogar más extenso del jaguar en Ecuador. Toca las pistas de la fotografía para descubrir lo que esconde el bosque.',
-      discovery: '¡Bien hecho! Cada pista revela un nuevo secreto del bosque.',
+        '¡Primera parada, explorador! Estamos en la Amazonía, el hogar más extenso del jaguar en Ecuador. Observa la fotografía y descubre lo que esconde el bosque.',
       retoOk: '¡Excelente! Ya entiendes por qué la Amazonía es vital para el jaguar.',
       retoFail: 'Pista: el jaguar es un gran nadador y usa las riberas para cazar y moverse. Inténtalo otra vez.',
     },
@@ -65,38 +64,6 @@ export const ECOSYSTEMS = [
       'Refugio y territorio: el bosque continuo le permite campear sin cruzar zonas abiertas ni encontrar personas.',
       'Alimento abundante: pecaríes, venados, capibaras, tortugas y caimanes forman parte de su dieta.',
       'Ríos como autopistas: el jaguar nada con facilidad y usa las riberas para desplazarse y cazar.',
-    ],
-    hotspots: [
-      {
-        id: 'jaguar',
-        x: 47,
-        y: 55,
-        label: '¿Quién se esconde aquí?',
-        icon: 'i-paw',
-        title: 'Un jaguar camuflado',
-        text: 'Sus rosetas rompen la silueta del cuerpo entre las sombras del sotobosque. Ese camuflaje lo convierte en un cazador sorprendente.',
-        curiosity: 'Las rosetas del jaguar son únicas en cada individuo, como una huella digital.',
-      },
-      {
-        id: 'dosel',
-        x: 22,
-        y: 19,
-        label: 'Mira hacia arriba',
-        icon: 'i-tree',
-        title: 'Un techo vivo de 30 metros',
-        text: 'El dosel regula la luz y la lluvia del bosque. En sus ramas viven monos, tucanes, guacamayos y cientos de insectos.',
-        curiosity: 'El dosel es el techo del hogar del jaguar y de cientos de aves.',
-      },
-      {
-        id: 'rio',
-        x: 81,
-        y: 72,
-        label: 'Sigue el sonido del agua',
-        icon: 'i-wave',
-        title: 'Ríos que son caminos',
-        text: 'Los ríos amazónicos transportan nutrientes y conectan bosques. En sus orillas el jaguar encuentra presas y rutas para moverse.',
-        curiosity: 'Los ríos conectan todo el ecosistema y funcionan como corredores naturales.',
-      },
     ],
     animals: ['capybara', 'toucan', 'macaw', 'caiman', 'dolphin', 'tapir'],
     quiz: {
@@ -135,8 +102,7 @@ export const ECOSYSTEMS = [
       'El Chocó es un bosque muy lluvioso y megadiverso donde el jaguar sobrevive en poblaciones críticas: cada fragmento protegido y conectado cuenta.',
     yagui: {
       intro:
-        '¡Uf, qué humedad! Llegamos al Chocó, uno de los lugares más lluviosos del planeta. Aquí el jaguar vive entre bosques densos y manglares, pero su hogar está muy fragmentado. Toca las pistas y observa con atención.',
-      discovery: '¡Muy bien! El Chocó guarda secretos que solo se descubren observando.',
+        '¡Uf, qué humedad! Llegamos al Chocó, uno de los lugares más lluviosos del planeta. Aquí el jaguar vive entre bosques densos y manglares, pero su hogar está muy fragmentado. Observa el paisaje con atención.',
       retoOk: '¡Correcto! El Chocó es un tesoro de lluvia y biodiversidad.',
       retoFail: 'Pista: piensa en la lluvia constante y en la gran diversidad de este bosque. Inténtalo de nuevo.',
     },
@@ -158,38 +124,6 @@ export const ECOSYSTEMS = [
       'Refugio denso: la vegetación cerrada le permite descansar, criar a sus crías y acechar presas.',
       'Agua permanente: ríos, esteros y manglares atraen venados, pecaríes, armadillos y aves.',
       'Conectividad clave: los fragmentos de bosque bien conservados funcionan como «islas» que el jaguar necesita unir.',
-    ],
-    hotspots: [
-      {
-        id: 'lluvia',
-        x: 70,
-        y: 18,
-        label: 'Toca la nube',
-        icon: 'i-wave',
-        title: 'Lluvia casi todos los días',
-        text: 'En algunas zonas del Chocó llueve más de 300 días al año. Esa humedad mantiene vivos los ríos, los manglares y el bosque.',
-        curiosity: 'El Chocó es una de las regiones más lluviosas del planeta.',
-      },
-      {
-        id: 'mangle',
-        x: 30,
-        y: 70,
-        label: 'Mira las raíces',
-        icon: 'i-leaf',
-        title: 'Manglares que cuidan la costa',
-        text: 'Los manglares son viveros naturales: muchos peces y aves comienzan su vida entre sus raíces, y el jaguar recorre sus orillas.',
-        curiosity: 'Los manglares conectan el mar con el bosque y protegen la costa.',
-      },
-      {
-        id: 'refugio',
-        x: 55,
-        y: 50,
-        label: '¿Hay alguien entre la sombra?',
-        icon: 'i-paw',
-        title: 'Un refugio escondido',
-        text: 'El jaguar del Chocó es difícil de estudiar: se mueve entre bosque denso y queda poco hábitat continuo. Cada fragmento protegido cuenta.',
-        curiosity: 'La población del Chocó es crítica y necesita corredores con urgencia.',
-      },
     ],
     animals: ['ocelot', 'whitelippeccary', 'howler', 'armadillo', 'morpho', 'anteater'],
     quiz: {
@@ -228,8 +162,7 @@ export const ECOSYSTEMS = [
       'Los bosques de montaña son un corredor verde entre la Amazonía y los Andes: conectan poblaciones de jaguares y ofrecen refugio, presas y agua limpia.',
     yagui: {
       intro:
-        '¡Llegamos a la montaña! ¿Sientes la neblina? Estos bosques tropicales y subtropicales unen los Andes con la Amazonía como un puente verde. Toca las pistas y observa con calma: aquí el jaguar encuentra refugio y alimento.',
-      discovery: '¡Genial! La montaña también guarda rastros y secretos del jaguar.',
+        '¡Llegamos a la montaña! ¿Sientes la neblina? Estos bosques tropicales y subtropicales unen los Andes con la Amazonía como un puente verde. Observa con calma: aquí el jaguar encuentra refugio y alimento.',
       retoOk: '¡Exacto! Estos bosques son un corredor vital entre dos mundos.',
       retoFail: 'Pista: piensa en un puente que conecta la Amazonía con los Andes. Vuelve a intentarlo.',
     },
@@ -252,38 +185,6 @@ export const ECOSYSTEMS = [
       'Refugio y alimento: venados, pecaríes, roedores y aves habitan los bosques de montaña.',
       'Agua limpia: las cabeceras de los ríos nacen aquí y abastecen a todo el ecosistema.',
     ],
-    hotspots: [
-      {
-        id: 'niebla',
-        x: 64,
-        y: 30,
-        label: 'Toca la neblina',
-        icon: 'i-wave',
-        title: 'Un mar de niebla',
-        text: 'La neblina que se posa sobre el bosque reduce la evaporación y mantiene la humedad. Por eso se llaman bosques nubosos.',
-        curiosity: 'La niebla es una fuente de agua para el bosque de montaña.',
-      },
-      {
-        id: 'corredor',
-        x: 38,
-        y: 74,
-        label: 'Mira el valle',
-        icon: 'i-route',
-        title: 'Un puente entre dos mundos',
-        text: 'El piedemonte andino conecta la Amazonía con los Andes. Para el jaguar es como un pasillo verde que conecta su territorio.',
-        curiosity: 'Los corredores permiten que el jaguar se desplace sin cruzar zonas abiertas.',
-      },
-      {
-        id: 'huellas',
-        x: 25,
-        y: 56,
-        label: '¿Ves huellas?',
-        icon: 'i-paw',
-        title: 'Huellas en la montaña',
-        text: 'El jaguar también frecuenta estos bosques de montaña. Sus presas encuentran refugio entre la vegetación densa y el agua de las quebradas.',
-        curiosity: 'El jaguar habita desde tierras bajas hasta bosques de montaña.',
-      },
-    ],
     animals: ['ocelot', 'mountaintapir', 'cockofrock', 'spectacledbear', 'brocket', 'quetzal'],
     quiz: {
       question: '¿Qué función cumple el piedemonte andino para el jaguar?',
@@ -302,8 +203,7 @@ export const ECOSYSTEMS = [
 export const ECOSYSTEM_MAP = Object.fromEntries(ECOSYSTEMS.map((item) => [item.id, item]));
 
 export const EXPLORE_POINTS = {
-  hotspot: 5,
+  stop: 30,
   quiz: 10,
-  complete: 15,
   species: 2,
 };

@@ -152,28 +152,6 @@ function evaluateBadges(next, meta = {}) {
   return newBadges;
 }
 
-function completeEcosystemIfReady(next, ecosystemId) {
-  if (!ECOSYSTEM_MAP[ecosystemId]) return { bonus: 0, completedNow: false };
-  if (next.explore.completed.includes(ecosystemId)) return { bonus: 0, completedNow: false };
-
-  const discoveredCount = next.explore.discovered.filter((id) =>
-    id.startsWith(`${ecosystemId}:`)
-  ).length;
-  const neededSpots = ECOSYSTEM_MAP[ecosystemId].hotspots?.length || 1;
-
-  if (discoveredCount >= neededSpots) {
-    next.explore.completed.push(ecosystemId);
-    next.explore.points += EXPLORE_POINTS.complete;
-    pushActivity(next, {
-      type: 'exploracion',
-      label: `Parada completada: ${ECOSYSTEM_MAP[ecosystemId].name}`,
-      points: EXPLORE_POINTS.complete,
-    });
-    return { bonus: EXPLORE_POINTS.complete, completedNow: true };
-  }
-  return { bonus: 0, completedNow: false };
-}
-
 export function useRewards() {
   const [state, setState] = useState(() => normalizeState(readStorage(STORAGE_KEY, null)));
   const stateRef = useRef(state);
@@ -238,43 +216,31 @@ export function useRewards() {
   }, [persist]);
 
   const visitEcosystem = useCallback((ecosystemId) => {
-    const prev = stateRef.current;
-    if (!ECOSYSTEM_MAP[ecosystemId] || prev.explore.visited.includes(ecosystemId)) {
-      return { firstVisit: false };
-    }
-    const next = cloneState(prev);
-    next.explore.visited.push(ecosystemId);
-    persist(next);
-    return { firstVisit: true };
-  }, [persist]);
-
-  const discoverSpot = useCallback((ecosystemId, spotId, label) => {
     const ecosystem = ECOSYSTEM_MAP[ecosystemId];
-    if (!ecosystem) return { awarded: 0, bonus: 0, completedNow: false, newBadges: [] };
-    const discoveryId = `${ecosystemId}:${spotId}`;
     const prev = stateRef.current;
-    if (prev.explore.discovered.includes(discoveryId)) {
-      return { awarded: 0, bonus: 0, completedNow: false, newBadges: [], already: true };
+    if (!ecosystem) return { firstVisit: false, awarded: 0, completedNow: false, newBadges: [] };
+    const firstVisit = !prev.explore.visited.includes(ecosystemId);
+    const alreadyCompleted = prev.explore.completed.includes(ecosystemId);
+    if (!firstVisit && alreadyCompleted) {
+      return { firstVisit: false, awarded: 0, completedNow: false, newBadges: [] };
     }
 
     const next = cloneState(prev);
-    if (!next.explore.visited.includes(ecosystemId)) next.explore.visited.push(ecosystemId);
-    next.explore.discovered.push(discoveryId);
-    next.explore.points += EXPLORE_POINTS.hotspot;
-    pushActivity(next, {
-      type: 'exploracion',
-      label: `Pista descubierta en ${ecosystem.shortName}: ${label}`,
-      points: EXPLORE_POINTS.hotspot,
-    });
-    const completion = completeEcosystemIfReady(next, ecosystemId);
+    if (firstVisit) next.explore.visited.push(ecosystemId);
+    let awarded = 0;
+    if (!alreadyCompleted) {
+      next.explore.completed.push(ecosystemId);
+      next.explore.points += EXPLORE_POINTS.stop;
+      awarded += EXPLORE_POINTS.stop;
+      pushActivity(next, {
+        type: 'exploracion',
+        label: `Parada completada: ${ecosystem.name}`,
+        points: EXPLORE_POINTS.stop,
+      });
+    }
     const newBadges = evaluateBadges(next);
     persist(next);
-    return {
-      awarded: EXPLORE_POINTS.hotspot + completion.bonus,
-      bonus: completion.bonus,
-      completedNow: completion.completedNow,
-      newBadges,
-    };
+    return { firstVisit, awarded, completedNow: !alreadyCompleted, newBadges };
   }, [persist]);
 
   const meetSpecies = useCallback((speciesId, name) => {
@@ -315,13 +281,12 @@ export function useRewards() {
       label: `Reto superado en ${ecosystem.shortName}`,
       points: EXPLORE_POINTS.quiz,
     });
-    const completion = completeEcosystemIfReady(next, ecosystemId);
     const newBadges = evaluateBadges(next);
     persist(next);
     return {
-      awarded: EXPLORE_POINTS.quiz + completion.bonus,
-      bonus: completion.bonus,
-      completedNow: completion.completedNow,
+      awarded: EXPLORE_POINTS.quiz,
+      bonus: 0,
+      completedNow: false,
       newBadges,
       already: false,
     };
@@ -356,7 +321,6 @@ export function useRewards() {
     renamePlayer,
     resetProgress,
     visitEcosystem,
-    discoverSpot,
     meetSpecies,
     answerEcosystemQuiz,
     recordActivity,
