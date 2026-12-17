@@ -8,37 +8,6 @@ import MonitoringMapPanel from './MonitoringMapPanel.jsx';
 import HabitatPanel from './HabitatPanel.jsx';
 import HazardsPanel from './HazardsPanel.jsx';
 
-const TECH_CARDS = [
-  {
-    num: '01',
-    icon: 'i-camera',
-    title: 'Cámaras trampa',
-    text: 'Registran imágenes al paso de la fauna. El patrón único de rosetas permite identificar individuos sin capturarlos.',
-    tag: 'Registro visual',
-  },
-  {
-    num: '02',
-    icon: 'i-sound',
-    title: 'Bioacústica',
-    text: 'Micrófonos especializados captan vocalizaciones y sonidos del bosque para estimar presencia y actividad.',
-    tag: 'Paisaje sonoro',
-  },
-  {
-    num: '03',
-    icon: 'i-gps',
-    title: 'Telemetría GPS',
-    text: 'Collares identifican desplazamientos y áreas de campeo. La ubicación se generaliza antes de publicarse.',
-    tag: 'Movimiento',
-  },
-  {
-    num: '04',
-    icon: 'i-satellite',
-    title: 'Satélites',
-    text: 'Imágenes y sensores térmicos detectan cambios en la cobertura del bosque, incendios y presión humana.',
-    tag: 'Cobertura y clima',
-  },
-];
-
 export default function MonitoringSection() {
   const [activeTab, setActiveTab] = useState('ubicacion');
   const [mapFocus, setMapFocus] = useState(null);
@@ -133,10 +102,6 @@ export default function MonitoringSection() {
                 );
               })}
             </div>
-            <div className="dash-nav__foot">
-              <div className="dash-nav__sources" aria-hidden="true"><i /><i /><i /><i /></div>
-              <p>Fuentes simuladas<br /><span>Cámaras · bioacústica · satélite</span></p>
-            </div>
           </aside>
 
           <div className="dash-main">
@@ -174,18 +139,6 @@ export default function MonitoringSection() {
               {activeTab === 'sonidos' && <div className="dash-panel"><SoundPanel active /></div>}
             </div>
           </div>
-        </div>
-
-        <div className="tech-grid reveal">
-          {TECH_CARDS.map((card) => (
-            <article className="tech-card" key={card.num}>
-              <span className="tech-card__num">{card.num}</span>
-              <span className="tech-card__icon"><Icon name={card.icon} /></span>
-              <h4>{card.title}</h4>
-              <p>{card.text}</p>
-              <span className="tech-card__tag">{card.tag}</span>
-            </article>
-          ))}
         </div>
       </div>
     </section>

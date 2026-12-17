@@ -332,10 +332,3 @@ export const HABITAT_ZONES = [
   },
 ];
 
-
-export const DATA_SOURCE_STEPS = [
-  { num: '01', title: 'Dispositivos en campo', text: 'Cámaras trampa, grabadores acústicos o collares transmiten registros cifrados.' },
-  { num: '02', title: 'Validación y privacidad', text: 'El equipo confirma la especie y generaliza la ubicación a una celda amplia.' },
-  { num: '03', title: 'Integración', text: 'Los registros agregados se integran al panel sin exponer ubicaciones sensibles.' },
-  { num: '04', title: 'Panel público', text: 'La ciudadanía ve tendencias y alertas educativas, nunca animales localizables.' },
-];

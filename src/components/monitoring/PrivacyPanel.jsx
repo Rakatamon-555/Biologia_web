@@ -79,20 +79,6 @@ export default function PrivacyPanel() {
       </div>
 
       <div className="dash-stack">
-        <div className="privacy-steps">
-          {[
-            ['01', 'Sensor en campo', 'Registro de imagen, sonido o movimiento.'],
-            ['02', 'Cifrado y control', 'Solo el equipo autorizado accede al dato original.'],
-            ['03', 'Validación experta', 'Se confirma la especie y se descarta información sensible.'],
-            ['04', 'Celda de privacidad', 'La ubicación se generaliza a una escala segura.'],
-            ['05', 'Panel público', 'Se comparte conocimiento, nunca la ubicación exacta.'],
-          ].map(([num, title, text]) => (
-            <div className="privacy-step" key={num}>
-              <span>{num}</span>
-              <div><strong>{title}</strong><p>{text}</p></div>
-            </div>
-          ))}
-        </div>
         <div className="callout callout--dark">
           <Icon name="i-shield" />
           <div><strong>Principio de mínima exposición</strong><p>La ubicación exacta de un jaguar puede facilitar la caza o el tráfico. Por eso, YAGUARÍ comunica zonas, no individuos.</p></div>
