@@ -10,7 +10,7 @@ export const NAV_ITEMS = [
 export const MOBILE_ITEMS = [
   { id: 'inicio', label: 'Inicio', hint: 'Portada' },
   { id: 'jaguar', label: 'Conoce al jaguar', hint: 'Especie, cuerpo y hábitat' },
-  { id: 'monitoreo', label: 'Centro de monitoreo', hint: 'Mapa, actividad y peligros del jaguar' },
+  { id: 'monitoreo', label: 'Centro de monitoreo', hint: 'Mapa, hábitat y peligros del jaguar' },
   { id: 'explora', label: 'Expedición virtual', hint: 'Recorrido virtual por Ecuador' },
   { id: 'juegos', label: 'Juegos', hint: 'Trivia, rompecabezas, memoria y misión' },
   { id: 'conservacion', label: 'Conservación', hint: 'Compromisos y cómo reportar' },
@@ -92,11 +92,6 @@ export const PRIVACY_VIEWS = {
     ],
   },
 };
-
-export const ACTIVITY_HOURS = [
-  58, 50, 42, 36, 48, 78, 92, 80, 62, 44, 30, 22,
-  18, 20, 26, 34, 52, 76, 94, 88, 74, 66, 62, 60,
-];
 
 export const PROTOCOLS = {
   deforestacion: {

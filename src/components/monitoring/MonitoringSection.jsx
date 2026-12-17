@@ -3,7 +3,6 @@ import { MONITORING_TABS } from '../../data/monitoring.js';
 import Icon from '../Icon.jsx';
 import PrivacyPanel from './PrivacyPanel.jsx';
 import SoundPanel from './SoundPanel.jsx';
-import ActivityPanel from './ActivityPanel.jsx';
 import MonitoringMapPanel from './MonitoringMapPanel.jsx';
 import HabitatPanel from './HabitatPanel.jsx';
 import HazardsPanel from './HazardsPanel.jsx';
@@ -53,8 +52,8 @@ export default function MonitoringSection() {
           </div>
           <div className="section-head__aside">
             <p className="section-head__lead">
-              Seis módulos simulados para leer el territorio, el hábitat, los peligros, la actividad y los sonidos
-              del jaguar. Observa cada indicador y aprende cómo se leería un monitoreo responsable.
+              Cinco módulos simulados para leer el territorio, el hábitat, los peligros y los sonidos del jaguar.
+              Observa cada indicador y aprende cómo se leería un monitoreo responsable.
             </p>
             <span className="demo-ribbon">
               <i className="demo-ribbon__dot" aria-hidden="true" />
@@ -134,7 +133,6 @@ export default function MonitoringSection() {
                   <HazardsPanel onShowOnMap={handleShowOnMap} />
                 </div>
               )}
-              {activeTab === 'actividad' && <div className="dash-panel"><ActivityPanel /></div>}
               {activeTab === 'sonidos' && <div className="dash-panel"><SoundPanel active /></div>}
             </div>
           </div>

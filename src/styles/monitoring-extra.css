@@ -16,7 +16,7 @@
   height: 11px;
 }
 
-/* 8 módulos en la navegación del panel */
+/* Navegación del panel en pantallas medianas */
 @media (max-width: 980px) {
   .dash-nav__tabs {
     display: grid;
